@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توثيق · حاسبة التهوية ومقاس الدكت — Eng Amer Karim</title>
+<meta name="description" content="صفحة التوثيق الكاملة لحاسبة التهوية: عدد مرات تبديل الهواء والتصرف ومقطع الدكت والسرعة والقدرة — المعادلات والرموز والوحدات والمصادر وحدود الاستخدام ومثال محلول — Eng Amer Karim">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Tahwiya/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.ak{display:inline-block;margin-inline-start:8px;padding:2px 9px;border:1px solid #2e6b4d;border-radius:999px;color:#8ff0b8;font-size:.78rem;font-weight:700}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="brand">Eng Amer Karim</div>
+    <a class="back" href="index.html">← رجوع للحاسبة</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>توثيق — حاسبة التهوية ومقاس الدكت</h1>
+  <p class="sub">كل رقم في الحاسبة مكتوب هنا بمعادلته ورمز كل متغير ووحدته، مع حدود الاستخدام ومثال محلول بالأرقام. الصفحة دي مرجع الحساب نفسه، مش شرح تسويقي.</p>
+
+  <h2>الفكرة في سطرين</h2>
+  <p>التهوية الميكانيكية بتستبدل هواء المكان بعدد مرات في الساعة (ACH) كافية لطرد البخار والروائح والحرارة. الحاسبة بتحوّل حجم المكان وعدد التبديلات لتصرف بالـ م³/ساعة، وبتحوّل التصرف ده لمقطع دكت عند سرعة مستهدفة، وتختار مقاس قياسي قريب، وتطلع السرعة الفعلية والقدرة المطلوبة.</p>
+
+  <h2>١. الرموز والوحدات</h2>
+  <table>
+    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead>
+    <tbody>
+      <tr><td><code>L</code> / <code>W</code> / <code>H</code></td><td>طول وعرض وارتفاع المكان</td><td>م <span class="num">(m)</span></td></tr>
+      <tr><td><code>V</code></td><td>حجم الهواء داخل المكان = L × W × H</td><td>م³ <span class="num">(m³)</span></td></tr>
+      <tr><td><code>ACH</code></td><td>عدد مرات تبديل الهواء في الساعة</td><td>مرة/ساعة <span class="num">(1/h)</span></td></tr>
+      <tr><td><code>Q</code></td><td>التصرف المطلوب</td><td>م³/ساعة <span class="num">(m³/h)</span></td></tr>
+      <tr><td><code>CFM</code></td><td>نفس التصرف بوحدة القدم المكعبة/دقيقة</td><td>قدم³/دقيقة <span class="num">(CFM)</span></td></tr>
+      <tr><td><code>v</code></td><td>السرعة المستهدفة داخل الدكت</td><td>م/ث <span class="num">(m/s)</span></td></tr>
+      <tr><td><code>A_d</code></td><td>المقطع المطلوب</td><td>م² <span class="num">(m²)</span></td></tr>
+      <tr><td><code>d_R</code></td><td>قطر الدكت الدائري المختار</td><td>مم <span class="num">(mm)</span></td></tr>
+      <tr><td><code>a_R</code> / <code>b_R</code></td><td>أبعاد الدكت المستطيل المختار (نسبة ١٫٥)</td><td>مم <span class="num">(mm)</span></td></tr>
+      <tr><td><code>A_act</code></td><td>المقطع الفعلي بعد التقريب لمقاس قياسي</td><td>م² <span class="num">(m²)</span></td></tr>
+      <tr><td><code>v_act</code></td><td>السرعة الفعلية بعد التقريب</td><td>م/ث <span class="num">(m/s)</span></td></tr>
+      <tr><td><code>Δp</code></td><td>الضغط الساكن الكلي للمروحة</td><td>باسكال <span class="num">(Pa)</span></td></tr>
+      <tr><td><code>η</code></td><td>كفاءة المروحة الكلية</td><td>بدون وحدة <span class="num">(0–1)</span></td></tr>
+      <tr><td><code>P</code></td><td>قدرة المروحة المطلوبة</td><td>وات <span class="num">(W)</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>٢. المعادلات خطوة بخطوة</h2>
+
+  <h3>الخطوة ١ — حجم المكان</h3>
+  <div class="eq">V = L × W × H</div>
+  <p>حجم الهواء المحبوس في المكان بالمتر المكعب. أي تعليق أو أثاث ضخم مش مخصوم، والرقم تقديري هندسي.</p>
+
+  <h3>الخطوة ٢ — التصرف المطلوب</h3>
+  <div class="eq">Q = V × ACH</div>
+  <div class="eq">CFM = Q / 1.699</div>
+  <p>عدد مرات تبديل الهواء في الساعة مضروب في الحجم بيدي التصرف بالم³/ساعة. القسمة على ١٫٦٩٩ بتحوّل لـ CFM (١ م³/ساعة = ٠٫٥٨٨٦ CFM، فالعكس ١٫٦٩٩).</p>
+
+  <h3>الخطوة ٣ — المقطع المطلوب</h3>
+  <div class="eq">A_d = (Q / 3600) / v</div>
+  <p>القسمة على ٣٦٠٠ بتحوّل التصرف من م³/ساعة لم³/ثانية، والقسمة على السرعة بالمتر/ثانية بتدي المقطع بالمتر المربع، من معادلة الاستمرارية <code>Q = A × v</code>.</p>
+
+  <h3>الخطوة ٤ — المقاس القياسي</h3>
+  <div class="eq">round:   d_R = ceil25( sqrt(4 × A_d / π) )</div>
+  <div class="eq">rect:    a_0 = sqrt(A_d / 1.5)   a_R = ceil25(a_0)   b_R = ceil25(1.5 × a_0)</div>
+  <p>الدائري: القطر النظري من مساحة الدايرة، وبعدها بيتقرّب لفوق لأقرب ٢٥ مم (مقاسات الدكت الشائعة). المستطيل: بنفترض نسبة عرض/عمق ١:١٫٥، ونطلع الضلع الصغير من المساحة، وبعدها بنقرّب الضلعين لفوق لأقرب ٢٥ مم.</p>
+
+  <h3>الخطوة ٥ — الفعلي بعد التقريب</h3>
+  <div class="eq">A_act = π × d_R² / 4        أو        A_act = a_R × b_R</div>
+  <div class="eq">v_act = (Q / 3600) / A_act</div>
+  <div class="eq">ACH_act = A_act × v_act × 3600 / V</div>
+  <div class="eq">over% = (A_act / A_d − 1) × 100</div>
+  <p>التقريب لفوق بيكبّر المقطع، فالسرعة الفعلية بتقل شوية — والحاسبة بتعرض النسبة اللي زاد بها المقطع عن المطلوب، عشان تشوف فرق التقريب.</p>
+
+  <h3>الخطوة ٦ — القدرة</h3>
+  <div class="eq">P = (Q / 3600) × Δp / η</div>
+  <p>القدرة الهيدروليكية = التصرف بالم³/ثانية × الضغط بالباسكال، ومقسومة على كفاءة المروحة بيدي القدرة الكهربائية المطلوبة بالوات. الرقم ده قدرة على العمود، مش قدرة السحب من الكهرباء (بيزيد عليها فقد الموتور).</p>
+
+  <h2>٣. المصادر</h2>
+  <div class="card">
+    <ul>
+      <li><b>معادلة الاستمرارية</b> <code>Q = A × v</code> و<b>قدرة المروحة</b> <code>P = Q × Δp / η</code>: علاقات أساسية في ميكانيكا الموائع والمراوح، مستخدمة هنا بشكلها القياسي.</li>
+      <li><b>معامل التحويل ١٫٦٩٩:</b> <span class="num">1 m³/h = 0.5886 CFM</span>، فـ <span class="num">1 CFM = 1.699 m³/h</span>.</li>
+      <li><b>مقاسات الدكت بخطوة ٢٥ مم:</b> مقاسات تصنيع شائعة للدكت المجلفن في السوق المصري.</li>
+      <li><b>قيم ACH والسرعة في البريستات</b> (مطبخ ١٠، حمام ٨، أوضة ٢، مكتب ٤، باركنج ٦؛ سرعات ٤–٦ م/ث): قيم إرشادية شائعة في تصميم التهوية، وقريبة من مدى الكودات والمراجع المتعارف عليها للمساحات المماثلة.</li>
+    </ul>
+    <div class="note warn">بصراحة: قيم <b>ACH</b> و<b>السرعة</b> و<b>كفاءة المروحة</b> في الحاسبة هي أرقام <b>تقديرية</b> شائعة للتصميم المبدئي، <b>مش منقولة برقم بند أو جدول أو صفحة محددة</b> من كود. التصميم التنفيذي بيحدد ACH من نوع الاستخدام والحمل الحراري، والسرعة من الضوضاء المسموحة، والضغط من حساب مسار الشبكة كامل.</div>
+  </div>
+
+  <h2>٤. حدود الاستخدام — إمتي النتيجة مش دقيقة</h2>
+  <div class="card">
+    <ul>
+      <li><b>مش حساب ضغط الشبكة.</b> الحاسبة بتاخد Δp منك؛ حساب الفقد في الدكت والكواع والمرشحات مسار كامل مش موجود هنا.</li>
+      <li><b>مسار واحد بس.</b> الشبكات المتفرعة وميزان الهواء بين الفروع مش مدعومين.</li>
+      <li><b>مفيش حساب ضوضاء.</b> السرعة العالية بتعمل صوت، والحاسبة مش بتحسب مستوى الصوت ولا NC.</li>
+      <li><b>مفيش أحمال حرارية.</b> التهوية لطرد الهواء الملوث، مش تكييف: الحمل الحراري والحساس والكامن خارج النطاق.</li>
+      <li><b>ACH رقم واحد للمكان كله.</b> الأماكن المختلطة (مطبخ + صالة) محتاجة حساب كل منطقة لوحدها.</li>
+      <li><b>المرشحات ومقاومتها</b> مش محسوبة، ولا توازن الهواء الداخل والخارج.</li>
+      <li>النتيجة تصميم مبدئي للتصرف والمقاس، ومحتاجة مراجعة فنية وحساب مسار كامل قبل التنفيذ.</li>
+    </ul>
+  </div>
+
+  <h2>٥. مثال محلول خطوة بخطوة</h2>
+  <p>المدخلات: مطبخ <span class="num">3.0 × 3.0 × 2.8 m</span> · <span class="num">ACH = 10</span> · سرعة <span class="num">5.0 m/s</span> · دكت دائري · <span class="num">Δp = 200 Pa</span> · كفاءة <span class="num">0.60</span>.</p>
+  <table>
+    <thead><tr><th>الخطوة</th><th>الحساب</th><th>الناتج</th></tr></thead>
+    <tbody>
+      <tr><td>الحجم</td><td><code>3.0 × 3.0 × 2.8</code></td><td><span class="num">25.2 m³</span></td></tr>
+      <tr><td>التصرف</td><td><code>25.2 × 10</code></td><td><span class="num">252 m³/h</span></td></tr>
+      <tr><td>بالـ CFM</td><td><code>252 / 1.699</code></td><td><span class="num">148 CFM</span></td></tr>
+      <tr><td>المقطع المطلوب</td><td><code>(252 / 3600) / 5.0</code></td><td><span class="num">0.0140 m²</span> = <span class="num">140 cm²</span></td></tr>
+      <tr><td>القطر النظري</td><td><code>sqrt(4 × 0.0140 / π)</code></td><td><span class="num">0.1335 m</span></td></tr>
+      <tr><td>القطر المختار (لأقرب ٢٥ مم لفوق)</td><td><code>0.1335 → 0.150</code></td><td><span class="num">Ø 150 mm</span></td></tr>
+      <tr><td>المقطع الفعلي</td><td><code>π × 0.150² / 4</code></td><td><span class="num">0.0177 m²</span></td></tr>
+      <tr><td>السرعة الفعلية</td><td><code>(252 / 3600) / 0.0177</code></td><td><span class="num">3.96 m/s</span></td></tr>
+      <tr><td>زيادة المقطع عن المطلوب</td><td><code>(0.0177 / 0.0140 − 1) × 100</code></td><td><span class="num">+26%</span></td></tr>
+      <tr><td>القدرة</td><td><code>(252 / 3600) × 200 / 0.60</code></td><td><span class="num">23.3 W</span></td></tr>
+    </tbody>
+  </table>
+  <p>النتيجة: تصرف <span class="num">252 m³/h</span> (١٤٨ CFM) بدكت دائري <span class="num">Ø150 mm</span>، سرعة فعلية <span class="num">3.96 m/s</span> أقل من المستهدفة لأن التقريب كبّر المقطع <span class="num">26%</span>، وقدرة على العمود <span class="num">23.3 W</span>. كل الأرقام دي مطابقة للي بتطلع في الحاسبة على نفس المدخلات.</p>
+
+  <h2>٦. حدود الإدخال والسلوك عند القيم الشاذة</h2>
+  <table>
+    <thead><tr><th>الخانة</th><th>أقل قيمة</th><th>أكبر قيمة</th><th>الخطوة</th></tr></thead>
+    <tbody>
+      <tr><td>طول المكان</td><td><span class="num">1.0 m</span></td><td><span class="num">20 m</span></td><td><span class="num">0.1 m</span></td></tr>
+      <tr><td>عرض المكان</td><td><span class="num">1.0 m</span></td><td><span class="num">20 m</span></td><td><span class="num">0.1 m</span></td></tr>
+      <tr><td>ارتفاع المكان</td><td><span class="num">2.2 m</span></td><td><span class="num">6.0 m</span></td><td><span class="num">0.1 m</span></td></tr>
+      <tr><td>عدد تبديلات الهواء ACH</td><td><span class="num">1</span></td><td><span class="num">20</span></td><td><span class="num">0.5</span></td></tr>
+      <tr><td>سرعة الهواء</td><td><span class="num">2.0 m/s</span></td><td><span class="num">12 m/s</span></td><td><span class="num">0.5 m/s</span></td></tr>
+      <tr><td>الضغط الساكن Δp</td><td><span class="num">50 Pa</span></td><td><span class="num">800 Pa</span></td><td><span class="num">25 Pa</span></td></tr>
+      <tr><td>كفاءة المروحة</td><td><span class="num">0.30</span></td><td><span class="num">0.85</span></td><td><span class="num">0.05</span></td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <ul>
+      <li><b>خانة فاضية أو نص:</b> بتترجع لأقل قيمة مسموحة والخانة بتتصلّح قدامك، والحاسبة بتكمل — مفيش <code>NaN</code> ومفيش صفحة بتعلّق.</li>
+      <li><b>رقم أكبر من الحد:</b> بيتقص على أكبر قيمة مسموحة، والشريط بيتحرك لنفس المكان عشان تشوف إن القيمة اتغيّرت.</li>
+      <li><b>سالب أو صفر:</b> بيرجع لأقل قيمة مسموحة في نفس الخانة، فمفيش قسمة على صفر ولا سرعة صفرية.</li>
+      <li><b>مقاس دكت كبير أوي:</b> لو التصرف ضخم والسرعة عالية، الحاسبة بتطلع أكبر مقاس متاح وتفضل تعرض السرعة الفعلية والزيادة في المقطع بدل ما تطلع رسالة خطأ.</li>
+    </ul>
+  </div>
+
+  <h2>٧. الملفات وسجل التحديثات</h2>
+  <div class="card">
+    <ul>
+      <li><code>index.html</code> — الحاسبة نفسها (صفحة واحدة، بدون مكتبات خارجية).</li>
+      <li><code>docs.html</code> — الصفحة دي.</li>
+      <li><code>README.md</code> — طريقة التشغيل وهيكل الملفات وشرح الدوال.</li>
+      <li><code>CHANGELOG.md</code> — سجل التغييرات بالتاريخ.</li>
+    </ul>
+    <p style="margin:8px 0 0"><a href="https://github.com/amerkarimhm/Eng-Amer-Karim-Tahwiya/blob/main/README.md" style="color:#a9c4ea">README على جيت هاب</a> · <a href="https://github.com/amerkarimhm/Eng-Amer-Karim-Tahwiya/blob/main/CHANGELOG.md" style="color:#a9c4ea">CHANGELOG على جيت هاب</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Eng Amer Karim — توثيق حاسبة التهوية ومقاس الدكت</div>
+    <div style="margin-top:6px">
+      <a href="index.html">الحاسبة</a>
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a>
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+      <a href="https://www.youtube.com/@Elfolazy">YouTube</a>
+      <a href="https://www.instagram.com/amer_karim181">Instagram</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

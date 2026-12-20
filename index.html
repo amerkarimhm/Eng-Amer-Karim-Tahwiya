@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تهوية · حاسبة التهوية ومجاري الهواء — Eng Amer Karim</title>
+<meta name="description" content="حاسبة تهوية: التصرف المطلوب من حجم الغرفة ومرات تبديل الهواء، مقاس الدكت من السرعة، التبديلات الفعلية، وقدرة المروحة. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="تهوية · حاسبة التهوية ومجاري الهواء — Eng Amer Karim">
+<meta property="og:description" content="حجم الغرفة والتبديلات — ومقاس الدكت والمروحة.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Tahwiya/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+      <li><a href="#duct">الدكت</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">ميكانيكا · تهوية</div>
+        <h1>تهوية — حاسبة التهوية ومجاري الهواء</h1>
+        <p class="lead">اكتب أبعاد الغرفة ونوع استخدامها، والحاسبة تطلع التصرف المطلوب بالمتر المكعب في الساعة وبالـCFM، ومقاس الدكت اللي يمرّر التصرف ده عند السرعة اللي تحددها، والسرعة الفعلية بعد التقريب، وقدرة المروحة التقريبية.</p>
+        <div class="chips">
+          <span class="chip">مرات تبديل الهواء</span>
+          <span class="chip">التصرف و CFM</span>
+          <span class="chip">مقاس الدكت</span>
+          <span class="chip">قدرة المروحة</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="مقطع في غرفة بدكت وفتحة توزيع وأسهم هواء">
+        <svg id="svg" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gDuct" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5b7484"/><stop offset="1" stop-color="#31434f"/>
+            </linearGradient>
+            <linearGradient id="gSky5" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#101a22"/><stop offset="1" stop-color="#0c1218"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="320" fill="url(#gSky5)"/>
+          <g id="gRoom"></g>
+          <g id="gAir"></g>
+          <g id="gDuctG"></g>
+          <g id="gDims"></g>
+          <g id="gLabels"></g>
+        </svg>
+        <div class="cap"><b>مقطع</b>الرسم بمقياس تخطيطي</div>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات الغرفة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="kitchen">مطبخ</button>
+      <button type="button" data-p="bath">حمام</button>
+      <button type="button" data-p="bed">أوضة نوم</button>
+      <button type="button" data-p="office">مكتب</button>
+      <button type="button" data-p="parking">باركنج</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="len">طول الغرفة — م</label>
+        <div class="row"><input type="range" id="len" min="1" max="20" step="0.1" value="3"><input type="number" id="lenN" min="1" max="20" step="0.1" value="3"><span class="val" id="lenV">٣٫٠</span></div>
+      </div>
+      <div class="f">
+        <label for="wid">عرض الغرفة — م</label>
+        <div class="row"><input type="range" id="wid" min="1" max="20" step="0.1" value="3"><input type="number" id="widN" min="1" max="20" step="0.1" value="3"><span class="val" id="widV">٣٫٠</span></div>
+      </div>
+
+      <div class="f">
+        <label for="hgt">ارتفاع الغرفة — م</label>
+        <div class="row"><input type="range" id="hgt" min="2.2" max="6" step="0.1" value="2.8"><input type="number" id="hgtN" min="2.2" max="6" step="0.1" value="2.8"><span class="val" id="hgtV">٢٫٨٠</span></div>
+      </div>
+      <div class="f">
+        <label for="ach">مرات تبديل الهواء في الساعة (ACH)</label>
+        <div class="row"><input type="range" id="ach" min="1" max="20" step="0.5" value="10"><input type="number" id="achN" min="1" max="20" step="0.5" value="10"><span class="val" id="achV">١٠٫٠</span></div>
+        <span class="hint">مطبخ ١٠ · حمام ٨ · مكتب ٤ · باركنج ٦ · أوضة ٢.</span>
+      </div>
+
+      <div class="f">
+        <label for="vel">سرعة الهواء في الدكت — م/ث</label>
+        <div class="row"><input type="range" id="vel" min="2" max="12" step="0.5" value="5"><input type="number" id="velN" min="2" max="12" step="0.5" value="5"><span class="val" id="velV">٥٫٠</span></div>
+        <span class="hint">المدى المعتاد ٣–٨ م/ث. أعلى = دكت أصغر وصوت أعلى.</span>
+      </div>
+      <div class="f">
+        <label for="dp">فرق الضغط — باسكال</label>
+        <div class="row"><input type="range" id="dp" min="50" max="800" step="25" value="200"><input type="number" id="dpN" min="50" max="800" step="25" value="200"><span class="val" id="dpV">٢٠٠</span></div>
+        <span class="hint">شبكة قصيرة ١٥٠ · شبكة طويلة بفلاتر ٤٠٠.</span>
+      </div>
+
+      <div class="f">
+        <label for="eff">كفاءة المروحة</label>
+        <div class="row"><input type="range" id="eff" min="0.3" max="0.85" step="0.05" value="0.6"><input type="number" id="effN" min="0.3" max="0.85" step="0.05" value="0.6"><span class="val" id="effV">٠٫٦٠</span></div>
+      </div>
+      <div class="f">
+        <label for="shape">شكل الدكت</label>
+        <select id="shape">
+          <option value="round" selected>دائري</option>
+          <option value="rect">مستطيل (١ : ١٫٥)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">التصرف المطلوب</div><div class="v" id="oQ">—<span class="u"> م³/س</span></div></div>
+      <div class="kpi"><div class="k">بـ CFM</div><div class="v" id="oCfm">—<span class="u"> CFM</span></div></div>
+      <div class="kpi"><div class="k">حجم الغرفة</div><div class="v" id="oV">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">مقطع الدكت</div><div class="v" id="oAd" style="font-size:1rem">—</div></div>
+      <div class="kpi"><div class="k">السرعة الفعلية</div><div class="v" id="oVa">—<span class="u"> م/ث</span></div></div>
+      <div class="kpi"><div class="k">زيادة المقطع عن المطلوب</div><div class="v" id="oAchA">—<span class="u"> /ساعة</span></div></div>
+      <div class="kpi"><div class="k">قدرة المروحة</div><div class="v" id="oPw">—<span class="u"> وات</span></div></div>
+      <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
+    </div>
+    <div class="note" id="note">الحساب على مرات تبديل الهواء والسرعة المسموحة في الدكت. المقاسات مقرّبة لفوق لأقرب ٢٥ مم، والسرعة الفعلية بتتحدد بعد التقريب. التصميم النهائي محتاج حساب شبكة كامل بفقد الضغط في كل قطعة.</div>
+  </section>
+
+  <section class="blk" id="duct">
+    <h2>تفصيل الشبكة</h2>
+    <p class="muted">الدكت الصغير بيوفّر في المساحة بس بيرفع السرعة — والسرعة العالية معناها صوت هواء واهتزاز. السرعة المنخفضة مريحة لكن الدكت بيبقى كبير. ٥ م/ث نقطة توازن معقولة للشبكات الصغيرة.</p>
+    <div class="panel" style="padding:6px 14px 14px">
+      <table class="dt" id="ductTbl">
+        <thead><tr><th>البند</th><th>القيمة</th><th>من فين</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>حجم الغرفة:</b> الطول × العرض × الارتفاع.</li>
+      <li><b>التصرف:</b> الحجم × مرات تبديل الهواء في الساعة = م³/س، وبنقسم على ١٫٦٩٩ للتحويل لـ CFM.</li>
+      <li><b>مقطع الدكت:</b> المساحة = (التصرف ÷ ٣٦٠٠) ÷ السرعة.</li>
+      <li><b>المقاس:</b> الدائري = جذر(٤×المساحة÷π)، والمستطيل بنسبة ١:١٫٥، ومقرّبين لفوق لأقرب ٢٥ مم.</li>
+      <li><b>السرعة الفعلية:</b> التصرف ÷ مساحة الدكت بعد التقريب، والتبديلات الفعلية = السرعة × المساحة × ٣٦٠٠ ÷ حجم الغرفة.</li>
+      <li><b>قدرة المروحة:</b> التصرف (م³/ث) × فرق الضغط ÷ الكفاءة.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>يعني إيه مرات تبديل الهواء؟</summary><p>عدد المرات اللي بيتغيّر فيها كل هواء الغرفة في الساعة. مطبخ بـ١٠ تبديلات معناه إن كل الهوا بيتغير ١٠ مرات كل ساعة — لأن فيه ريحة وبخار ودهون.</p></details>
+    <details><summary>ليه سرعة الدكت محدودة؟</summary><p>السرعة العالية بتعمل صوت هواء (whistle) واهتزاز، وبترفع فقد الضغط. ٣–٥ م/ث للشبكات الصغيرة، و٦–٨ للشبكات الكبيرة اللي المساحة فيها ضيقة.</p></details>
+    <details><summary>الدكت المستطيل أحسن من الدائري؟</summary><p>الدائري أفضل هيدروليكياً (فقد ضغط أقل لنفس المساحة) وأسهل في العزل، والمستطيل بيتستخدم لما الارتفاع متاح قليل فوق الأسقف.</p></details>
+    <details><summary>قدرة المروحة دي كفاية؟</summary><p>دي قدرة الهواء (air power) مقسومة على الكفاءة. لازم تضيف احتياطي ١٠–١٥٪ لفقد الشبكة الحقيقي، وتختار مروحة من منحنى المصنّع عند نفس التصرف والضغط.</p></details>
+    <details><summary>الفتحة والشيش بتاعة السحب؟</summary><p>الفتحة المطلوبة للسحب بتحسب بنفس التصرف وسرعة أقل (٢–٣ م/ث) لتقليل الصوت. الحاسبة هنا بتحسب الدكت الرئيسي بس.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة التهوية ومجاري الهواء</div>
+    <div>
+      <a href="docs.html">التوثيق</a> ·
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var LAT="0123456789";var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value); return isNaN(v)?0:v;}
+function c25(x){return Math.ceil(x/0.025)*0.025;}
+
+function clampVal(id,dec){
+  var e=$(id), mn=parseFloat(e.min), mx=parseFloat(e.max), v=parseFloat(e.value);
+  if(!isFinite(v)) v=isFinite(mn)?mn:0;
+  if(isFinite(mn)&&v<mn) v=mn;
+  if(isFinite(mx)&&v>mx) v=mx;
+  e.value=v;
+  var rid=id.replace(/N$/,""), r=$(rid);
+  if(r&&r!==e&&r.type==="range") r.value=v;
+  var vv=$(rid+"V"); if(vv) vv.textContent=ar(v,dec);
+  return v;
+}
+function compute(){
+  var L=clampVal("lenN",1), W=clampVal("widN",1), H=clampVal("hgtN",1);
+  var ach=Math.max(0.5,clampVal("achN",1)), vel=Math.max(0.5,clampVal("velN",1));
+  var dp=Math.max(10,clampVal("dpN",0)), eff=Math.max(0.1,clampVal("effN",2));
+  var shape=$("shape").value;
+  var V=L*W*H;
+  var Q=V*ach;
+  var cfm=Q/1.699;
+  var Ad=(Q/3600)/vel;
+  var dR=0, aR=0, bR=0, AdAct=0, dimTxt="";
+  if(shape==="round"){
+    dR=c25(Math.sqrt(4*Ad/Math.PI));
+    AdAct=Math.PI*dR*dR/4;
+    dimTxt="Ø "+ar(dR*1000,0)+" مم";
+  } else {
+    var a0=Math.sqrt(Ad/1.5);
+    aR=c25(a0); bR=c25(1.5*a0);
+    AdAct=aR*bR;
+    dimTxt=ar(aR*1000,0)+" × "+ar(bR*1000,0)+" مم";
+  }
+  var vAct=(Q/3600)/AdAct;
+  var achAct=AdAct*vAct*3600/V;
+  var pctOver=(AdAct/Ad-1)*100;
+  var power=(Q/3600)*dp/eff;
+  var o={L:L,W:W,H:H,V:V,ach:ach,Q:Q,cfm:cfm,vel:vel,Ad:Ad,shape:shape,dR:dR,aR:aR,bR:bR,AdAct:AdAct,
+    vAct:vAct,achAct:achAct,pctOver:pctOver,dp:dp,eff:eff,power:power,dimTxt:dimTxt};
+  window.__tahwiya=o;
+
+  $("oQ").innerHTML=ar(Q,0)+'<span class="u"> م³/س</span>';
+  $("oCfm").innerHTML=ar(cfm,0)+'<span class="u"> CFM</span>';
+  $("oV").innerHTML=ar(V,1)+'<span class="u"> م³</span>';
+  $("oAd").textContent=dimTxt;
+  $("oVa").innerHTML=ar(vAct,2)+'<span class="u"> م/ث</span>';
+  $("oAchA").innerHTML=ar(pctOver,0)+'<span class="u"> ٪</span>';
+  $("oPw").innerHTML=ar(power,0)+'<span class="u"> وات</span>';
+  var st=$("oState"), note=$("note");
+  var fast=vAct>8, slow=vAct<2.5;
+  if(fast){ st.textContent="سرعة عالية"; st.style.color="#f0b429";
+    note.className="note warn";
+    note.textContent="السرعة الفعلية "+ar(vAct,2)+" م/ث أعلى من ٨ — صوت واهتزاز. كبّر الدكت أو قلّل التصرف."; }
+  else if(slow){ st.textContent="سرعة منخفضة"; st.style.color="#f0b429";
+    note.className="note warn";
+    note.textContent="السرعة الفعلية "+ar(vAct,2)+" م/ث أقل من ٢٫٥ — دكت أكبر من اللازم. صغّر المقاس لتوفير المساحة والتكلفة."; }
+  else { st.textContent="سليم"; st.style.color="#8ff0b8";
+    note.className="note";
+    note.textContent="التصرف "+ar(Q,0)+" م³/س يمرّ في "+dimTxt+" بسرعة "+ar(vAct,2)+" م/ث، والمقطع الفعلي أكبر من المطلوب بـ"+ar(pctOver,0)+"٪. المروحة المطلوبة "+ar(power,0)+" وات على "+ar(dp,0)+" باسكال."; }
+  $("sbadge").className="sbadge"+(fast||slow?" warn":"");
+  $("sbadge").textContent=ar(Q,0)+" م³/س · "+dimTxt;
+  drawScene(o);
+  drawTable(o);
+}
+
+var gRoom=$("gRoom"), gAir=$("gAir"), gDuctG=$("gDuctG"), gDims=$("gDims"), gLabels=$("gLabels");
+function drawScene(o){
+  gRoom.textContent=""; gAir.textContent=""; gDuctG.textContent=""; gDims.textContent=""; gLabels.textContent="";
+  var x0=70, x1=400, ceilY=96, floorY=262;
+  gRoom.appendChild(el("rect",{x:x0,y:ceilY,width:x1-x0,height:floorY-ceilY,fill:"#0f1a22"}));
+  gRoom.appendChild(el("rect",{x:x0,y:ceilY-6,width:x1-x0,height:6,fill:"#2a3b46",stroke:"#3d5563","stroke-width":"1"}));
+  gRoom.appendChild(el("rect",{x:x0,y:floorY,width:x1-x0,height:8,fill:"#1d2830",stroke:"#3d5563","stroke-width":"1"}));
+  /* duct running along the ceiling from the left */
+  var dh=Math.max(10, Math.min(26, 10+ (o.dR? o.dR*90 : o.aR*90)));
+  gDuctG.appendChild(el("rect",{x:20,y:ceilY-6-dh-4,width:250,height:dh,rx:"3",fill:"url(#gDuct)",stroke:"#7d97a6","stroke-width":"1.3"}));
+  gDuctG.appendChild(el("rect",{x:250,y:ceilY-6-dh-4,width:18,height:dh,rx:"2",fill:"#243440",stroke:"#7d97a6","stroke-width":"1"}));
+  /* diffuser grille */
+  gDuctG.appendChild(el("rect",{x:252,y:ceilY-10,width:14,height:6,fill:"#8fa3b0",opacity:".9"}));
+  /* supply arrows into the room */
+  for(var i=0;i<3;i++){
+    var ax=200+i*60, ay=ceilY+26+i*4;
+    var p=el("path",{d:"M"+ax+" "+(ceilY+8)+" l -7 14 l 14 0 Z",fill:"#6aa9ff",opacity:".75"});
+    if(i%2===0) p.setAttribute("class","air");
+    gAir.appendChild(p);
+  }
+  /* return arrows at the right wall */
+  for(var j=0;j<2;j++){
+    var ry=floorY-60+j*30;
+    gAir.appendChild(el("path",{d:"M"+(x1-8)+" "+ry+" l -16 -7 l 0 14 Z",fill:"#57c98b",opacity:".7"}));
+  }
+  function lab(x,y,txt,fill,size,anchor,rot){
+    var t=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    if(rot) t.setAttribute("transform","rotate(-90 "+x+" "+y+")");
+    t.textContent=txt; gLabels.appendChild(t); return t;
+  }
+  lab(230, 34, ar(o.Q,0)+" م³/س · سرعة "+ar(o.vAct,2)+" م/ث","#ffd08a","11");
+  lab(145, ceilY-14-dh, "الدكت "+o.dimTxt,"#dbe9f1","9.5");
+  lab(230, floorY+34, ar(o.V,1)+" م³ · سرعة "+ar(o.vAct,2)+" م/ث · "+ar(o.power,0)+" وات","#dbe9f1","10.5");
+  var dx=x0-16;
+  gDims.appendChild(el("line",{x1:dx,y1:ceilY,x2:dx,y2:floorY,stroke:"#6aa9ff","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:dx-4,y1:ceilY,x2:dx+4,y2:ceilY,stroke:"#6aa9ff","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:dx-4,y1:floorY,x2:dx+4,y2:floorY,stroke:"#6aa9ff","stroke-width":"1"}));
+  lab(dx-8,(ceilY+floorY)/2, ar(o.H,2)+" م","#9fc7ff","10","middle",true);
+}
+
+function drawTable(o){
+  var tb=$("ductTbl").querySelector("tbody"); tb.textContent="";
+  var rows=[
+    ["حجم الغرفة", ar(o.V,2)+" م³", ar(o.L,2)+" × "+ar(o.W,2)+" × "+ar(o.H,2)],
+    ["مرات التبديل", ar(o.ach,1)+" /ساعة", "من نوع الاستخدام"],
+    ["التصرف", ar(o.Q,1)+" م³/س", ar(o.V,2)+" × "+ar(o.ach,1)],
+    ["التصرف بـ CFM", ar(o.cfm,0)+" CFM", ar(o.Q,1)+" ÷ ١٫٦٩٩"],
+    ["سرعة التصميم", ar(o.vel,1)+" م/ث", "اللي اخترتها"],
+    ["مساحة المقطع المطلوبة", ar(o.Ad*10000,1)+" سم²", "("+ar(o.Q,1)+"÷٣٦٠٠) ÷ "+ar(o.vel,1)],
+    ["مقاس الدكت", o.dimTxt, o.shape==="round"? "جذر(٤×المساحة÷π) مقرّب ٢٥ مم" : "نسبة ١:١٫٥ مقرّبة ٢٥ مم"],
+    ["مساحة المقطع الفعلية", ar(o.AdAct*10000,1)+" سم²", "بعد التقريب"],
+    ["السرعة الفعلية", ar(o.vAct,2)+" م/ث", "التصرف ÷ المقطع الفعلي"],
+    ["زيادة المقطع عن المطلوب", ar(o.pctOver,0)+"٪", "المقطع الفعلي ÷ المطلوب − ١"],
+    ["فرق الضغط", ar(o.dp,0)+" باسكال", "اللي اخترته"],
+    ["قدرة المروحة", ar(o.power,0)+" وات", "التصرف(م³/ث) × "+ar(o.dp,0)+" ÷ "+ar(o.eff,2)]
+  ];
+  rows.forEach(function(r){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td class='muted'>"+r[2]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+var snd=false, actx=null;
+function beep(f,dur,vol){ if(!snd) return;
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09)); }catch(e){} }
+
+function pair(rid,nid,vid,dec){
+  var r=$(rid), n=$(nid), v=$(vid);
+  function set(val){
+    val=Math.max(parseFloat(r.min), Math.min(parseFloat(r.max), val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec);
+    compute();
+  }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+}
+pair("len","lenN","lenV",1); pair("wid","widN","widV",1); pair("hgt","hgtN","hgtV",2);
+pair("ach","achN","achV",1); pair("vel","velN","velV",1); pair("dp","dpN","dpV",0); pair("eff","effN","effV",2);
+$("shape").addEventListener("change",function(){ compute(); beep(520,.07,.04); });
+
+var PRESETS={
+  kitchen:{len:3,wid:3,hgt:2.8,ach:10,vel:5,dp:200,eff:0.6,shape:"round"},
+  bath:{len:2,wid:1.5,hgt:2.8,ach:8,vel:4.5,dp:150,eff:0.55,shape:"round"},
+  bed:{len:4,wid:4,hgt:3,ach:2,vel:4,dp:150,eff:0.6,shape:"round"},
+  office:{len:5,wid:4,hgt:3,ach:4,vel:5,dp:200,eff:0.6,shape:"round"},
+  parking:{len:5,wid:3,hgt:2.8,ach:6,vel:6,dp:250,eff:0.65,shape:"rect"}
+};
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    Object.keys(p).forEach(function(k){
+      if(k==="shape"){ $("shape").value=p.shape; return; }
+      $(k).value=p[k]; $(k+"N").value=p[k];
+      var v=$(k+"V"); if(v) v.textContent=ar(p[k],(k==="hgt"||k==="eff")?2:1);
+    });
+    compute(); beep(620,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed", snd?"true":"false");
+  this.textContent=snd?"الصوت: مفتوح":"الصوت: مقفول"; if(snd) beep(440,.1,.05);
+});
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
